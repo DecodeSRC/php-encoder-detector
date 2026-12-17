@@ -1,0 +1,16 @@
+name: "PHP Encoder & Obfuscator Detector"
+description: "Static read-only audit of encoded/obfuscated PHP files (ionCube, SourceGuardian, Zend, Swoole, eval/goto) for PHP 8 migrations."
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Run PHP Encoder Detector
+      shell: bash
+      run: python3 "${{ github.action_path }}/php_encoder_detector.py" "${{ inputs.path }}"
